@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kalkulator Keuangan</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="wrap">
+    <header class="top">
+      <h1>Kalkulator Keuangan</h1>
+      <p class="muted">Saldo total semua waktu: <strong id="saldoTotal">Rp0</strong></p>
+    </header>
+
+    <!-- FORM TAMBAH TRANSAKSI -->
+    <section class="card">
+      <h2>Tambah transaksi</h2>
+      <form id="formTransaksi" autocomplete="off">
+        <div class="toggle" role="radiogroup" aria-label="Jenis transaksi">
+          <input type="radio" id="jenisKeluar" name="jenis" value="keluar" checked />
+          <label for="jenisKeluar" class="t-keluar">− Pengeluaran</label>
+          <input type="radio" id="jenisMasuk" name="jenis" value="masuk" />
+          <label for="jenisMasuk" class="t-masuk">+ Pemasukan</label>
+        </div>
+
+        <div class="grid">
+          <label>Tanggal
+            <input type="date" id="tanggal" required />
+          </label>
+          <label>Jumlah (Rp)
+            <input type="text" id="jumlah" inputmode="numeric" placeholder="25.000" required />
+          </label>
+          <label>Kategori
+            <select id="kategori"></select>
+          </label>
+          <label>Keterangan
+            <input type="text" id="keterangan" placeholder="misal: makan siang" maxlength="80" />
+          </label>
+        </div>
+
+        <button type="submit" class="btn primary">Simpan</button>
+        <span id="pesan" class="muted" role="status"></span>
+      </form>
+    </section>
+
+    <!-- RINGKASAN -->
+    <section class="card">
+      <div class="tabs" role="tablist">
+        <button class="tab active" data-mode="harian">Harian</button>
+        <button class="tab" data-mode="mingguan">Mingguan</button>
+        <button class="tab" data-mode="bulanan">Bulanan</button>
+      </div>
+
+      <div class="nav">
+        <button class="btn" id="prev" aria-label="Sebelumnya">‹</button>
+        <div class="nav-mid">
+          <div id="labelPeriode" class="periode"></div>
+          <input type="date" id="tanggalAcuan" aria-label="Pilih tanggal acuan" />
+        </div>
+        <button class="btn" id="next" aria-label="Berikutnya">›</button>
+        <button class="btn" id="hariIni">Hari ini</button>
+      </div>
+
+      <div class="summary">
+        <div class="box masuk"><span>Pemasukan</span><strong id="sumMasuk">Rp0</strong></div>
+        <div class="box keluar"><span>Pengeluaran</span><strong id="sumKeluar">Rp0</strong></div>
+        <div class="box saldo"><span>Saldo periode</span><strong id="sumSaldo">Rp0</strong></div>
+      </div>
+
+      <h3>Pengeluaran per kategori</h3>
+      <div id="kategoriBars" class="bars"></div>
+
+      <h3>Daftar transaksi</h3>
+      <ul id="daftar" class="list"></ul>
+    </section>
+
+    <footer class="foot">
+      <button class="btn" id="exportBtn">Export JSON</button>
+      <button class="btn danger" id="hapusSemua">Hapus semua data</button>
+      <p class="muted small">Data tersimpan di browser ini saja (localStorage).</p>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
